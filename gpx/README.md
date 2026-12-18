@@ -1,18 +1,44 @@
 # gpx
 
-This folder contains GPX-related utilities.
+GPX track utilities: resample a track to evenly spaced points and fetch elevation data for its points.
 
-- `GPXThing.py`: Interpolates points along GPX tracks to a fixed interval (default 10 meters). Usage: configure `INPUT_GPX_FILE`, `OUTPUT_GPX_FILE` or call `process_gpx(input, output, interval)`. The script is safe to import (has a `if __name__ == "__main__"` entry).
-- `GPXgetHight.py`: Fetches elevation data for GPX points (uses OpenTopoData/test-dataset in the example). Configure `configGPX.json` (example included) and run the script to produce an updated GPX with elevation tags.
-- `example.configGPX.json`: Example config file used by `GPXgetHight.py`.
+## Scripts
 
-Requirements: `gpxpy`, `requests` (also listed in top-level `requirements.txt`).
+### GPXThing.py
 
-Usage examples:
+Interpolates points along GPX tracks so they are spaced at a fixed distance interval (default 10 meters). The result is written as a new track appended to the GPX file.
+
+Configuration: edit the constants at the top of the file:
+
+| Constant | Default | Meaning |
+| --- | --- | --- |
+| `INPUT_GPX_FILE` | `"final route.gpx"` | Input GPX file |
+| `OUTPUT_GPX_FILE` | `"output.gpx"` | Output GPX file |
+| `INTERVAL_METERS` | `10` | Distance between interpolated points, in meters |
+
+You can also import the script and call `process_gpx(input_file, output_file, interval)`. It is safe to import (guarded by `if __name__ == "__main__"`).
+
+### GPXgetHight.py
+
+Fetches elevation for every point in a GPX file from the [OpenTopoData](https://www.opentopodata.org/) API and writes the elevations back into the output GPX. Points are requested in batches of 50 (the API's limit) with a 2-second delay between batches.
+
+Configuration: copy `example.configGPX.json` to `configGPX.json` (ignored by git) and set:
+
+| Key | Meaning |
+| --- | --- |
+| `INPUT_GPX` | Path to the input GPX file |
+| `OUTPUT_GPX` | Path for the GPX file with elevation added |
+
+Note: the script uses the `test-dataset` endpoint. Swap in another dataset from the OpenTopoData list for real elevation data.
+
+## Usage
 
 ```bash
-python GPXThing.py
-python GPXgetHight.py
+python gpx/GPXThing.py
+python gpx/GPXgetHight.py
 ```
 
-Adjust config files and script constants before running.
+## Requirements
+
+- `gpxpy`
+- `requests`

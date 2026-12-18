@@ -1,17 +1,30 @@
 # wanted folder
 
-Scripts for creating wanted-poster PDFs from images.
+Scripts for creating wanted-poster PDFs from images: paste photos onto a poster template, then combine the finished posters into a single printable PDF.
 
-- `make_posters.py`: Paste photos onto a poster template and save results to `OUTPUT_FOLDER`. Configure template and folder constants at the top of the file.
-- `make_PDF.py`: Combine images from a folder into a single PDF. Configure `folder_path` and `output_pdf_path` inside the script or update to read from a config file.
+- `make_posters.py`: pastes every photo from `PHOTO_FOLDER` onto the poster template (`TEMPLATE_PATH`, the bundled `poster.jpg`) and saves the results to `OUTPUT_FOLDER` as `wanted_<photo>`.
+- `make_PDF.py`: combines all images (`.png`, `.jpg`, `.jpeg`) from `folder_path` into one PDF at `output_pdf_path`, for ease of printing.
 
-Requirements: `Pillow`, `fpdf`.
+Poster template from
+[nl.postermywall.com — blank wanted poster template](https://nl.postermywall.com/index.php/art/template/37a9a451cb794713d8bba77bd3c0ca6f/blank-wanted-poster-template-design).
 
-Usage examples:
+## Usage
 
 ```bash
-python "make_posters.py"
-python "make_PDF.py"
+python "wanted folder/make_posters.py"
+python "wanted folder/make_PDF.py"
 ```
 
-Note: Paths in these scripts are currently hard-coded; consider updating them to use config files or command-line arguments for portability.
+## Configuration
+
+Paths are currently hard-coded Windows paths at the top of each script:
+
+- `make_posters.py`: `TEMPLATE_PATH`, `PHOTO_FOLDER`, `OUTPUT_FOLDER`
+- `make_PDF.py`: `folder_path`, `output_pdf_path`
+
+Edit these constants to your own paths before running. Consider updating them to use config files or command-line arguments for portability.
+
+## Requirements
+
+- `Pillow`
+- `fpdf`
